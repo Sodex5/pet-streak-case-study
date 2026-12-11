@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Streak — Case Study</title>
+<meta name="description" content="Pet Streak: a social virtual pet that turns a daily habit into something friends do together. Product design, 3D character and full-stack development.">
+<meta property="og:title" content="Pet Streak — Case Study">
+<meta property="og:description" content="A social virtual pet: raise a 3D red panda with your friends, keep the streak alive, play live games together.">
+<meta property="og:image" content="assets/renders/hero_full.jpg">
+<link rel="icon" href="assets/renders/hero_close.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-950: #0b2326; --teal-900: #10333a; --teal-800: #174a52; --teal-700: #1f6068; --studio: #3a7c84;
+  --fur: #d9662b; --fur-soft: #f2a066; --cream: #fbf5ec; --cream-2: #f3e9da; --ink: #13252b; --ink-2: #4b5d63; --line: rgba(19,37,43,.12);
+  --white: #fff; --good: #2fa37a; --gold: #e8b23d;
+  --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 22px; --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html.present { scroll-snap-type: y mandatory; }
+html.present .slide { scroll-snap-align: start; min-height: 100vh; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+.slide { position: relative; padding: clamp(72px, 10vw, 128px) 0; overflow: hidden; }
+.dark { background: var(--teal-900); color: #e9f3f2; }
+.dark .lede, .dark .muted { color: #a9c7c6; }
+.studio { background: radial-gradient(120% 90% at 70% 40%, #4a8d94 0%, var(--studio) 45%, var(--teal-800) 100%); color: #fff; }
+.cream2 { background: var(--cream-2); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 .78rem/1 var(--body); text-transform: uppercase; letter-spacing: .14em; color: var(--fur); margin-bottom: 18px; }
+.kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+.dark .kicker, .studio .kicker { color: var(--fur-soft); }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 62ch; margin-top: 18px; }
+.muted { color: var(--ink-2); }
+.num { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---------- cover ---------- */
+.cover { min-height: 100vh; display: grid; align-items: center; padding: 40px 0 90px; background: var(--teal-950); color: #fff; }
+.cover .bg { position: absolute; inset: 0; background: url(assets/renders/hero_full.jpg) 62% 50% / cover no-repeat; }
+.cover .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,35,38,.95) 0%, rgba(11,35,38,.82) 34%, rgba(11,35,38,.15) 62%, rgba(11,35,38,0) 100%); }
+.cover .wrap { position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 .95rem/1 var(--body); letter-spacing: .02em; color: #cfe4e2; }
+.brand i { width: 34px; height: 34px; border-radius: 10px; background: url(assets/renders/hero_close.jpg) 50% 40% / 260% no-repeat; box-shadow: 0 0 0 2px rgba(255,255,255,.18); }
+.cover h1 { font-size: clamp(3.4rem, 10vw, 8rem); font-weight: 800; margin-top: 26px; letter-spacing: -0.04em; }
+.cover h1 span { color: var(--fur-soft); }
+.cover .lede { color: #cfe2e1; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.45; }
+.meta { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 40px; margin-top: 40px; justify-content: start; }
+.meta div small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: #8fb3b2; font-weight: 700; }
+.meta div b { font-weight: 600; font-size: .98rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font: 700 1rem/1 var(--body); text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--fur); color: #fff; box-shadow: 0 10px 30px rgba(217,102,43,.35); }
+.btn.ghost { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.btn.dark { background: var(--ink); color: #fff; }
+.scrollhint { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8fb3b2; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scrollhint::after { content: ""; width: 2px; height: 28px; background: linear-gradient(#8fb3b2, transparent); animation: drip 1.8s ease-in-out infinite; }
+@keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 48px; }
+.stat { background: var(--white); border-radius: var(--r); padding: 22px 20px; box-shadow: 0 1px 0 var(--line); }
+.stat .num { font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; color: var(--teal-800); }
+.stat small { display: block; margin-top: 10px; font-size: .9rem; color: var(--ink-2); line-height: 1.35; }
+
+/* ---------- idea cards ---------- */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.card { background: var(--white); border-radius: var(--r); padding: 28px; box-shadow: 0 1px 0 var(--line); }
+.card .tag { font: 700 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fur); }
+.card h3 { margin: 14px 0 10px; font-size: 1.4rem; }
+.card p { color: var(--ink-2); }
+.card.accent { background: var(--teal-800); color: #fff; }
+.card.accent p { color: #c4dedc; }
+.card.accent .tag { color: var(--fur-soft); }
+
+/* ---------- split layouts ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.split.rev > :first-child { order: 2; }
+.points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.points li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.points li i { font-style: normal; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--white); box-shadow: 0 1px 0 var(--line); font-size: 1.05rem; }
+.dark .points li i, .studio .points li i { background: rgba(255,255,255,.1); box-shadow: none; }
+.points b { display: block; font-weight: 700; }
+.points span { color: var(--ink-2); font-size: .97rem; }
+.dark .points span, .studio .points span { color: #b9d4d3; }
+
+/* ---------- media ---------- */
+.render { border-radius: var(--r); overflow: hidden; background: var(--studio); box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+.render img, .render video { width: 100%; height: 100%; object-fit: cover; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+.gallery figure { margin: 0; }
+.gallery .wide { grid-column: span 2; }
+.gallery .render { aspect-ratio: 16 / 9; }
+figcaption { font-size: .85rem; color: #a9c7c6; margin-top: 10px; }
+.reel { margin-top: 48px; border-radius: var(--r); overflow: hidden; background: #000; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); aspect-ratio: 16 / 9; }
+.reel video { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- phones ---------- */
+.phones { display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 30px); margin-top: 52px; flex-wrap: wrap; }
+.phone { width: clamp(200px, 24vw, 280px); flex: none; margin: 0; }
+.phone .frame { position: relative; border-radius: 38px; padding: 10px; background: #0f1d22; box-shadow: 0 0 0 1.5px #2b3a40 inset, 0 40px 70px -30px rgba(7,25,30,.55), 0 12px 24px -12px rgba(7,25,30,.4); }
+.phone .frame::before { content: ""; position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 70px; height: 20px; border-radius: 12px; background: #0f1d22; z-index: 2; }
+.phone .screen { border-radius: 29px; overflow: hidden; aspect-ratio: 390 / 844; background: #e9eef0; }
+.phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone.tall .screen { aspect-ratio: 390 / 1560; }
+.phone.tall2 .screen { aspect-ratio: 390 / 1700; }
+.phone figcaption { text-align: center; color: var(--ink-2); font-size: .9rem; margin-top: 14px; }
+.dark .phone figcaption, .studio .phone figcaption { color: #a9c7c6; }
+.phone.lift { transform: translateY(-28px); }
+.split .phones { flex-wrap: nowrap; }
+.split .phones .phone { width: clamp(170px, 18.5vw, 236px); }
+.phones.six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.phones.six .phone { width: auto; }
+.phones.six .phone .frame { border-radius: 28px; padding: 7px; }
+.phones.six .phone .frame::before { top: 12px; width: 46px; height: 14px; }
+.phones.six .phone .screen { border-radius: 22px; }
+.phones.six figcaption b { display: block; color: var(--ink); font-weight: 700; }
+.dark .phones.six figcaption b { color: #fff; }
+
+
+/* recorded clips inside the phones */
+.phone .screen { position: relative; }
+.phone .screen video.clip { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.phone .live { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; padding: 4px 10px; border-radius: 999px; background: rgba(19,37,43,.72); color: #fff; font: 600 .66rem/1.2 var(--body); letter-spacing: .02em; white-space: nowrap; pointer-events: none; backdrop-filter: blur(6px); }
+.phone .live { color: #ffd9c2; }
+.phones.six .phone .live { font-size: .56rem; padding: 3px 7px; bottom: 7px; }
+@media print { .phone .live { display: none; } }
+
+/* ---------- feature chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.chip { padding: 9px 16px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 0 var(--line); font-weight: 600; font-size: .93rem; }
+.dark .chip { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+
+/* ---------- loop ---------- */
+.loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; counter-reset: s; }
+.loop div { position: relative; background: var(--white); border-radius: 18px; padding: 20px 20px 22px; box-shadow: 0 1px 0 var(--line); }
+.loop div::before { counter-increment: s; content: counter(s); font: 800 .8rem/1 var(--display); color: #fff; background: var(--fur); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 12px; }
+.loop b { display: block; font-weight: 700; }
+.loop span { color: var(--ink-2); font-size: .93rem; }
+
+/* ---------- architecture ---------- */
+.arch { display: grid; grid-template-columns: 1fr 70px 1.25fr 70px 1fr; align-items: stretch; margin-top: 52px; }
+.arch .box { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r); padding: 24px; }
+.arch .box h3 { color: #fff; display: flex; align-items: center; gap: 10px; }
+.arch .box h3 i { font-style: normal; font-size: 1.3rem; }
+.arch .box ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.arch .box li { color: #c4dedc; font-size: .94rem; padding-left: 16px; position: relative; }
+.arch .box li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--fur-soft); }
+.arch .box.core { background: rgba(217,102,43,.12); border-color: rgba(242,160,102,.45); }
+.arch .wire { display: grid; place-items: center; color: #7fb0ae; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; text-align: center; position: relative; }
+.arch .wire::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, #7fb0ae 0 6px, transparent 6px 11px); }
+.arch .wire span { position: relative; background: var(--teal-900); padding: 6px 4px; line-height: 1.3; }
+.highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+.highlights div { background: rgba(255,255,255,.05); border-radius: 18px; padding: 20px; }
+.highlights b { display: block; color: #fff; font-weight: 700; margin-bottom: 6px; }
+.highlights span { color: #b9d4d3; font-size: .93rem; }
+
+/* ---------- process ---------- */
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+.timeline div { border-top: 3px solid var(--fur); padding-top: 16px; }
+.timeline small { font: 700 .74rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fur); }
+.timeline b { display: block; font-size: 1.1rem; margin: 10px 0 6px; font-family: var(--display); }
+.timeline span { color: var(--ink-2); font-size: .94rem; }
+
+/* ---------- closing ---------- */
+.closing { min-height: 90vh; display: grid; align-items: center; text-align: center; }
+.closing h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
+.closing .lede { margin-inline: auto; }
+.closing .ctas { justify-content: center; }
+.closing .mochi { width: min(420px, 80%); margin: 0 auto 30px; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; }
+.closing .mochi video { width: 100%; height: 100%; object-fit: cover; }
+footer { text-align: center; padding: 28px 20px 40px; color: var(--ink-2); font-size: .85rem; background: var(--cream); }
+
+/* ---------- presentation controls ---------- */
+.dots { position: fixed; right: 18px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 10px; z-index: 20; }
+.dots a { width: 9px; height: 9px; border-radius: 50%; background: rgba(120,140,145,.45); transition: transform .2s, background .2s; }
+.dots a.on { background: var(--fur); transform: scale(1.5); }
+.dots a:hover { transform: scale(1.4); }
+.present-btn { position: fixed; right: 18px; bottom: 18px; z-index: 20; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: rgba(19,37,43,.86); color: #fff; font: 600 .85rem/1 var(--body); cursor: pointer; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 8px; }
+.present-btn kbd { font: inherit; opacity: .7; font-size: .75rem; }
+.counter { position: fixed; left: 18px; bottom: 22px; z-index: 20; font: 700 .78rem/1 var(--body); letter-spacing: .12em; color: rgba(120,140,145,.9); mix-blend-mode: difference; }
+
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .scrollhint::after { animation: none; } }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .phones.six { grid-template-columns: repeat(3, 1fr); }
+  .arch { grid-template-columns: 1fr; gap: 0; }
+  .arch .wire { height: 54px; }
+  .arch .wire::before { left: 50%; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, #7fb0ae 0 6px, transparent 6px 11px); }
+  .loop, .timeline { grid-template-columns: repeat(2, 1fr); }
+  .highlights { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .split { grid-template-columns: 1fr; }
+  .split.rev > :first-child { order: 0; }
+  .cards3 { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .meta { grid-template-columns: 1fr 1fr; }
+  .cover .bg { background-position: 70% 50%; }
+  .cover { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 56px; min-height: auto; }
+  .cover .bg { position: relative; inset: auto; height: 46vh; min-height: 300px; background-position: 64% 42%; background-size: cover; }
+  .cover .bg::after { background: linear-gradient(180deg, rgba(11,35,38,0) 55%, var(--teal-950) 100%); }
+  .cover .wrap { margin-top: -40px; }
+  .cover h1 { margin-top: 14px; }
+  .scrollhint { display: none; }
+  .phone.lift { transform: none; }
+  .split .phones { flex-wrap: wrap; }
+  .split .phones .phone { width: min(240px, 42vw); }
+  .phones .phone { width: min(260px, 78vw); }
+  .phones.six .phone { width: auto; }
+  .phones.six { grid-template-columns: repeat(2, 1fr); }
+  .highlights { grid-template-columns: 1fr; }
+  .dots, .counter, .present-btn { display: none; }
+}
+@media (max-width: 480px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .loop, .timeline { grid-template-columns: 1fr; }
+}
+@page { size: 1440px 900px; margin: 0; }
+@media print {
+  html, body { background: var(--cream); }
+  .slide { min-height: 900px; break-after: page; padding: 70px 0; }
+  .cover { min-height: 900px; }
+  .phone .frame { box-shadow: 0 0 0 1.5px #2b3a40 inset; }
+  .reel { background: url(assets/renders/hero_full.jpg) center / cover; }
+  .reel video { visibility: hidden; }
+  .dots, .present-btn, .counter, .scrollhint { display: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .slide { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1 · cover -->
+<section class="slide cover" id="cover" data-title="Pet Streak">
+  <div class="bg" role="img" aria-label="Mochi, the 3D red panda cub, in a teal studio"></div>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>Case study</div>
+    <h1>Pet <span>Streak</span></h1>
+    <p class="lede">A social virtual pet that turns a daily habit into something friends do together.</p>
+    <div class="meta">
+      <div><small>Role</small><b>Product design · 3D character · Full-stack build</b></div>
+      <div><small>Platform</small><b>Mobile web app (installable PWA)</b></div>
+      <div><small>Year</small><b>2026 · live</b></div>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href="https://sodex5.github.io/Pet-Streak/" target="_blank" rel="noopener">Try the live app ↗</a>
+      <a class="btn ghost" href="#character">▶ Watch the reel</a>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true">Scroll</div>
+</section>
+
+<!-- 2 · at a glance -->
+<section class="slide" id="glance" data-title="At a glance">
+  <div class="wrap">
+    <div class="kicker">At a glance</div>
+    <h2 class="reveal">One red panda.<br>A group of friends.<br>A streak nobody wants to break.</h2>
+    <p class="lede reveal">Friends co-parent a 3D red panda cub. Someone has to feed it every day to keep the streak alive, and around that simple loop sits a full social game: live multiplayer games, rooms, rankings, chat, a store and an admin console to run it all.</p>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">6</div><small>live multiplayer games</small></div>
+      <div class="stat"><div class="num">16</div><small>red panda colours</small></div>
+      <div class="stat"><div class="num">97</div><small>hats & glasses, with colour variants</small></div>
+      <div class="stat"><div class="num">12</div><small>players per room</small></div>
+      <div class="stat"><div class="num">240</div><small>server functions behind the app</small></div>
+      <div class="stat"><div class="num">1.2k+</div><small>automated database tests</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · the idea -->
+<section class="slide cream2" id="idea" data-title="The idea">
+  <div class="wrap">
+    <div class="kicker">The idea</div>
+    <h2 class="reveal">Habits are easier to keep<br>when someone's counting on you.</h2>
+    <div class="cards3 reveal">
+      <div class="card"><span class="tag">The problem</span><h3>Streaks are lonely</h3><p>Most habit apps are a private checklist. Miss a day and nobody notices, so it's easy to drift away.</p></div>
+      <div class="card"><span class="tag">The insight</span><h3>We keep promises to friends</h3><p>People show up for others more reliably than for themselves, especially when there's something cute at stake.</p></div>
+      <div class="card accent"><span class="tag">The answer</span><h3>Share one pet</h3><p>Up to four friends co-parent one red panda. Anyone can feed it, everyone sees who did, and the streak belongs to the whole family.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · the character -->
+<section class="slide studio" id="character" data-title="The character">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="kicker">Meet Mochi</div>
+        <h2 class="reveal">A character people want to look after.</h2>
+        <p class="lede reveal" style="color:#d4e9e7">Modelled, textured and rigged in Blender, then brought into the browser as a real-time 3D model. The same asset powers the app and these offline renders.</p>
+        <ul class="points reveal">
+          <li><i>🪶</i><div><b>Painted fur, real-time</b><span>Soft fur look that runs smoothly on ordinary phones, with studio lighting and a day/night cycle.</span></div></li>
+          <li><i>😊</i><div><b>Alive on screen</b><span>Blinks, moods, cravings in a thought bubble, emotes, and a sad face when it misses you.</span></div></li>
+          <li><i>🎩</i><div><b>Built to be dressed up</b><span>Hats and glasses attach to the rig, recoloured in the browser so one model gives dozens of looks.</span></div></li>
+        </ul>
+      </div>
+      <div class="render reveal" style="aspect-ratio:16/9"><video src="assets/video/turntable.mp4" poster="assets/renders/hero_side.jpg" autoplay muted loop playsinline aria-label="Mochi turning around in the studio"></video></div>
+    </div>
+    <div class="gallery reveal">
+      <figure class="wide"><div class="render"><img src="assets/renders/colours.jpg" alt="Five red panda colours side by side" loading="lazy"></div><figcaption>16 colours, from Classic to Cosmic</figcaption></figure>
+      <figure class="wide"><div class="render"><img src="assets/renders/outfits.jpg" alt="Three pandas in hats and glasses" loading="lazy"></div><figcaption>Hats and glasses that fit the rig</figcaption></figure>
+      <figure><div class="render"><img src="assets/renders/hero_close.jpg" alt="Close-up of Mochi's face" loading="lazy"></div><figcaption>Expressive eyes and face</figcaption></figure>
+      <figure><div class="render"><img src="assets/renders/hero_happy.jpg" alt="Mochi looking up happily" loading="lazy"></div><figcaption>Moods react to care</figcaption></figure>
+      <figure><div class="render"><img src="assets/renders/hero_outfit.jpg" alt="Mochi in a top hat and heart glasses" loading="lazy"></div><figcaption>Dress-up</figcaption></figure>
+      <figure><div class="render"><img src="assets/renders/treats.jpg" alt="Mochi with treats around it" loading="lazy"></div><figcaption>36 foods to feed</figcaption></figure>
+    </div>
+    <div class="reel reveal"><video src="assets/video/pet_reel.mp4" poster="assets/renders/hero_full.jpg" controls muted playsinline preload="metadata" aria-label="Pet Streak character reel"></video></div>
+  </div>
+</section>
+
+<!-- 5 · the daily loop -->
+<section class="slide" id="loop" data-title="The daily loop">
+  <div class="wrap">
+    <div class="kicker">The daily loop</div>
+    <h2 class="reveal">Ten seconds a day.<br>Feed, watch it smile, come back tomorrow.</h2>
+    <p class="lede reveal">These are screen recordings of the real app: the 3D pet reacts to every tap in real time.</p>
+    <div class="phones reveal">
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/pet_play.mp4" poster="assets/web/clip_pet_play.jpg" muted loop playsinline preload="none" aria-label="Tapping Mochi: a pat on the head, a giggle, a happy dance"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Tap Mochi: pats, giggles, dances</figcaption></figure>
+      <figure class="phone lift"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/feed.mp4" poster="assets/web/clip_feed.jpg" muted loop playsinline preload="none" aria-label="Feeding Mochi the donut it was craving"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Feed it the food it's craving</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/bath.mp4" poster="assets/web/clip_bath.jpg" muted loop playsinline preload="none" aria-label="Scrubbing a muddy Mochi with a sponge, then rinsing"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Bath time: scrub, then rinse</figcaption></figure>
+    </div>
+    <div class="loop reveal">
+      <div><b>Feed once a day</b><span>Any co-parent can do it. The pet's day follows its own time zone.</span></div>
+      <div><b>Grow the streak</b><span>Every day counted adds XP; levels unlock ranks and items.</span></div>
+      <div><b>Better together</b><span>Bonus XP when co-parents both feed, a nudge button for the forgetful one.</span></div>
+      <div><b>Forgiving by design</b><span>Streak freezes save a missed day, so one bad day doesn't end it all.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · make it yours -->
+<section class="slide cream2" id="yours" data-title="Make it yours">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <div class="kicker">Make it yours</div>
+        <h2 class="reveal">A store that lets you try before you buy.</h2>
+        <p class="lede reveal">Paws, the in-app currency, are earned by caring and playing. Everything in the store can be tried on the live 3D pet first.</p>
+        <div class="chips reveal">
+          <span class="chip">16 pet colours</span><span class="chip">97 hats & glasses</span><span class="chip">15 backdrops</span><span class="chip">Rarity tiers</span><span class="chip">Pick of the week</span><span class="chip">Gift a pet to a friend</span><span class="chip">Adopt a pet in need</span><span class="chip">Christmas event + advent calendar</span>
+        </div>
+      </div>
+      <div class="phones reveal" style="margin-top:0">
+        <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/dressup.mp4" poster="assets/web/clip_dressup.jpg" muted loop playsinline preload="none" aria-label="Trying on hats, colours and glasses"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Dress up with colour swatches</figcaption></figure>
+        <figure class="phone lift"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/store.mp4" poster="assets/web/clip_store.jpg" muted loop playsinline preload="none" aria-label="Previewing pets in 3D in the store"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Every pet previewed in 3D</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · reasons to come back -->
+<section class="slide" id="retention" data-title="Reasons to return">
+  <div class="wrap">
+    <div class="split">
+      <div class="phones" style="margin-top:0">
+        <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/daily.mp4" poster="assets/web/clip_daily.jpg" muted loop playsinline preload="none" aria-label="Opening the daily gift box"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Daily gift and quests</figcaption></figure>
+        <figure class="phone lift"><div class="frame"><div class="screen"><img src="assets/web/07_calendar.jpg" alt="Streak calendar for the month" loading="lazy"></div></div><figcaption>The streak calendar</figcaption></figure>
+      </div>
+      <div>
+        <div class="kicker">Retention</div>
+        <h2 class="reveal">Small, kind reasons to open the app.</h2>
+        <ul class="points reveal">
+          <li><i>🎁</i><div><b>A daily gift box</b><span>Mostly small paws, sometimes a streak freeze, rarely a jackpot.</span></div></li>
+          <li><i>🎯</i><div><b>Three daily quests</b><span>Feed, play, say hello to a co-parent. XP for each, a bonus for all three.</span></div></li>
+          <li><i>📅</i><div><b>A calendar you're proud of</b><span>Every counted day, freeze and miss at a glance.</span></div></li>
+          <li><i>🔔</i><div><b>Gentle reminders</b><span>Push notifications at the right local time, plus "your pet misses you" moments.</span></div></li>
+          <li><i>🏅</i><div><b>Achievements</b><span>16 badges for milestones, shown on your pet's card.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · playground -->
+<section class="slide dark" id="playground" data-title="The Playground">
+  <div class="wrap">
+    <div class="kicker">The Playground</div>
+    <h2 class="reveal">Competitive, but friendly.</h2>
+    <p class="lede reveal">Quick play finds a real opponent in seconds (or a named bot if nobody's around). Daily and weekly rankings with prizes, top-3 challenges, a news feed and full head-to-head history.</p>
+    <div class="phones reveal">
+      <figure class="phone tall"><div class="frame"><div class="screen"><img src="assets/web/08_playground_tall.jpg" alt="The Playground: quick play, rooms, news, games and ranking" loading="lazy"></div></div><figcaption>One scrolling hub</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/playground.mp4" poster="assets/web/clip_playground.jpg" muted loop playsinline preload="none" aria-label="Browsing the Playground"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Browsing the Playground</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/10_history.jpg" alt="History and stats with head-to-head records" loading="lazy"></div></div><figcaption>History and head-to-head</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · six games -->
+<section class="slide" id="games" data-title="Six games">
+  <div class="wrap">
+    <div class="kicker">Six live games</div>
+    <h2 class="reveal">Every game works solo, against a bot, or live against friends.</h2>
+    <p class="lede reveal">All six run in real time between phones, with seeded randomness so both players see the same game, heartbeats to catch dropped connections, and results both phones must agree on.</p>
+    <div class="phones six reveal">
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/game_bamboo.mp4" poster="assets/web/clip_game_bamboo.jpg" muted loop playsinline preload="none" aria-label="Playing Bamboo catch"></video><span class="live">● Recorded in the app</span></div></div><figcaption><b>Bamboo catch</b>Endless waves, power-ups</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/game_beat.mp4" poster="assets/web/clip_game_beat.jpg" muted loop playsinline preload="none" aria-label="Playing Beat dash"></video><span class="live">● Recorded in the app</span></div></div><figcaption><b>Beat dash</b>Rhythm runner</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/game_penalty.mp4" poster="assets/web/clip_game_penalty.jpg" muted loop playsinline preload="none" aria-label="Taking a penalty against the bot"></video><span class="live">● Recorded in the app</span></div></div><figcaption><b>Penalty kicks</b>Swipe to shoot</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/game_race.mp4" poster="assets/web/clip_game_race.jpg" muted loop playsinline preload="none" aria-label="Winning a Treat race against the bot"></video><span class="live">● Recorded in the app</span></div></div><figcaption><b>Treat race</b>Up to 4 racers</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/16_memory.jpg" alt="Memory match card grid" loading="lazy"></div></div><figcaption><b>Memory match</b>Turn-based duels</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/17_ball.jpg" alt="Ball pass: a timing rally against a bot" loading="lazy"></div></div><figcaption><b>Ball pass</b>Rally or versus</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · rooms -->
+<section class="slide studio" id="rooms" data-title="Rooms">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="kicker">Rooms</div>
+        <h2 class="reveal">A place to hang out between games.</h2>
+        <p class="lede reveal" style="color:#d4e9e7">Up to 12 players. Everyone's pet walks around a little room they can decorate, while the host lines up the next game.</p>
+        <ul class="points reveal">
+          <li><i>🐾</i><div><b>Pets that hang out</b><span>Tap to walk, hold your pet for emotes, toss snacks, kick the ball.</span></div></li>
+          <li><i>🕹️</i><div><b>The host runs the show</b><span>Pick the game and the line-up; players tap I'm ready; the rest watch live.</span></div></li>
+          <li><i>🤖</i><div><b>Bots fill the gaps</b><span>Bots can join, play people, or play each other while the room spectates.</span></div></li>
+          <li><i>✉️</i><div><b>Room chat and private messages</b><span>Private messages live only in the room and vanish when either player leaves.</span></div></li>
+          <li><i>🎨</i><div><b>Decorate it</b><span>Themes and furniture you can buy many times and drag anywhere.</span></div></li>
+        </ul>
+      </div>
+      <div class="phones" style="margin-top:0">
+        <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/room.mp4" poster="assets/web/clip_room.jpg" muted loop playsinline preload="none" aria-label="Walking around a room, emotes, bubbles and chat"></video><span class="live">● Recorded in the app</span></div></div><figcaption>The room</figcaption></figure>
+        <figure class="phone lift"><div class="frame"><div class="screen"><img src="assets/web/20_room_dm.jpg" alt="People list beside the chat, with a private message" loading="lazy"></div></div><figcaption>Private messages</figcaption></figure>
+      </div>
+    </div>
+    <div class="phones reveal">
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/21_room_game.jpg" alt="Next game sheet: pick the game and who plays" loading="lazy"></div></div><figcaption>Picking the next game</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/22_room_decorate.jpg" alt="Decorate your room: themes and decorations" loading="lazy"></div></div><figcaption>Themes and decorations</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><video class="clip" data-src="assets/video/clips/room_decorate.mp4" poster="assets/web/clip_room_decorate.jpg" muted loop playsinline preload="none" aria-label="Dragging decorations around the room"></video><span class="live">● Recorded in the app</span></div></div><figcaption>Drag to arrange</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · friends & safety -->
+<section class="slide cream2" id="safety" data-title="Friends & safety">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <div class="kicker">Friends & safety</div>
+        <h2 class="reveal">Social by default. Safe by design.</h2>
+        <p class="lede reveal">A social app for teens and adults needs guardrails that don't get in the way. They're enforced on the server, not just in the interface.</p>
+        <ul class="points reveal">
+          <li><i>🛡️</i><div><b>Filters that understand tricks</b><span>Phone numbers, emails, links and "snap me at…" are caught, with a stricter filter between strangers.</span></div></li>
+          <li><i>🔒</i><div><b>Safe mode with a PIN</b><span>Friends-only chat and games, locked behind a 4-digit PIN.</span></div></li>
+          <li><i>🚩</i><div><b>Report, block, review</b><span>Blocks apply everywhere; reports land in the admin console with context.</span></div></li>
+          <li><i>⚖️</i><div><b>Fair play</b><span>Rewards are decided on the server; paw games pay out only when both phones agree.</span></div></li>
+        </ul>
+      </div>
+      <div class="phones" style="margin-top:0">
+        <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/19_room_people.jpg" alt="The people in a room, with private message and remove buttons" loading="lazy"></div></div><figcaption>Message, view or remove people</figcaption></figure>
+        <figure class="phone lift"><div class="frame"><div class="screen"><img src="assets/web/26_chat.jpg" alt="A chat with a safety reminder at the top" loading="lazy"></div></div><figcaption>Chat with built-in guidance</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · admin -->
+<section class="slide" id="admin" data-title="Running it">
+  <div class="wrap">
+    <div class="kicker">Running the product</div>
+    <h2 class="reveal">An admin console built for a team of one.</h2>
+    <p class="lede reveal">Everything needed to run a live game without touching code: where new players drop off, who's drifting away, reports, prizes, announcements, and live settings that change rewards instantly.</p>
+    <div class="phones reveal">
+      <figure class="phone tall2"><div class="frame"><div class="screen"><img src="assets/web/27_admin.jpg" alt="Admin overview: KPIs, new players' journey funnel, daily tasks" loading="lazy"></div></div><figcaption>Overview and the new players' journey</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/28_admin_settings.jpg" alt="Live settings: welcome paws, gift box, points" loading="lazy"></div></div><figcaption>Live settings, no release needed</figcaption></figure>
+      <figure class="phone"><div class="frame"><div class="screen"><img src="assets/web/29_admin_players.jpg" alt="Players list with drifting players highlighted" loading="lazy"></div></div><figcaption>Players and who's drifting</figcaption></figure>
+    </div>
+    <div class="chips reveal" style="justify-content:center">
+      <span class="chip">Journey funnel</span><span class="chip">Live settings</span><span class="chip">Drifting players</span><span class="chip">Reports & bans</span><span class="chip">Prize payouts</span><span class="chip">Announcements + push</span><span class="chip">Store sales</span><span class="chip">App error reports</span><span class="chip">Admin log</span>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · under the hood -->
+<section class="slide dark" id="tech" data-title="Under the hood">
+  <div class="wrap">
+    <div class="kicker">Under the hood</div>
+    <h2 class="reveal">Light in the browser. Serious on the server.</h2>
+    <div class="arch reveal">
+      <div class="box"><h3><i>📱</i>The app</h3><ul><li>Installable web app (PWA), works on any phone</li><li>Vanilla JavaScript, no framework weight</li><li>three.js for the real-time 3D pet</li><li>Model and food pack load lazily after sign-in</li><li>Web Audio sound and music</li></ul></div>
+      <div class="wire"><span>RPC<br>&amp; live</span></div>
+      <div class="box core"><h3><i>🗄️</i>Supabase backend</h3><ul><li>Postgres: 69 tables, 240 functions</li><li>Row-level security; every reward decided server-side</li><li>Realtime channels for live games, rooms and presence</li><li>Locks and rate limits against double-claims and spam</li><li>Live settings table read by the reward functions</li></ul></div>
+      <div class="wire"><span>push</span></div>
+      <div class="box"><h3><i>⚙️</i>Around it</h3><ul><li>Edge Functions for reminders, nudges, invites and chat push</li><li>GitHub Pages hosting, version check for updates</li><li>Blender pipeline: one .blend → app model + renders</li><li>In-app error reporting into the admin console</li></ul></div>
+    </div>
+    <div class="highlights reveal">
+      <div><b>Two phones, one game</b><span>Seeded randomness, heartbeats and a "both must agree" result rule keep live games fair and in sync.</span></div>
+      <div><b>Changes without releases</b><span>Rewards, points and limits are settings the admin changes live, and the app's text follows.</span></div>
+      <div><b>Fast on a budget phone</b><span>3D drawing pauses behind pages, assets are split and cached, and the model loads after the UI.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · process -->
+<section class="slide" id="process" data-title="Process">
+  <div class="wrap">
+    <div class="kicker">Process</div>
+    <h2 class="reveal">Shipped in small, tested steps.</h2>
+    <p class="lede reveal">Each feature went from mockup to tested release to live, with real feedback driving the next round.</p>
+    <div class="timeline reveal">
+      <div><small>01 · Design</small><b>Mockups first</b><span>Interactive mockups for each feature, approved before any build.</span></div>
+      <div><small>02 · Build</small><b>Server rules first</b><span>Every rule lives in the database, with a numbered update per release.</span></div>
+      <div><small>03 · Test</small><b>Automated + simulated</b><span>1,200+ database tests, a simulated backend, two-player test mode, phone-width screen audits.</span></div>
+      <div><small>04 · Ship</small><b>74 database releases</b><span>Small, reversible releases, each checked live, with error reports watching for surprises.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · closing -->
+<section class="slide closing dark" id="end" data-title="Try it">
+  <div class="wrap">
+    <div class="mochi reveal"><video src="assets/video/dance.mp4" poster="assets/renders/hero_happy.jpg" autoplay muted loop playsinline aria-label="Mochi dancing"></video></div>
+    <h2 class="reveal">Pet Streak is live.</h2>
+    <p class="lede reveal">Grab a friend, adopt a red panda, and see how long your streak can go.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://sodex5.github.io/Pet-Streak/" target="_blank" rel="noopener">Open Pet Streak ↗</a>
+      <a class="btn ghost" href="#cover">Back to the top</a>
+    </div>
+  </div>
+</section>
+
+<footer>Pet Streak · product design, 3D character and development · 2026</footer>
+
+<nav class="dots" aria-label="Sections"></nav>
+<div class="counter" aria-hidden="true"></div>
+<button class="present-btn" type="button" id="present" title="Present: full screen, one section at a time (use the arrow keys)">⛶ Present <kbd>P</kbd></button>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dots = document.querySelector(".dots"), counter = document.querySelector(".counter");
+  slides.forEach(function (s, i) {
+    var a = document.createElement("a"); a.href = "#" + s.id; a.setAttribute("aria-label", s.dataset.title || ("Section " + (i + 1))); a.title = s.dataset.title || "";
+    dots.appendChild(a);
+  });
+  var links = dots.querySelectorAll("a"), current = 0;
+  function mark(i) {
+    current = i;
+    links.forEach(function (a, k) { a.classList.toggle("on", k === i); });
+    counter.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0") + "  ·  " + (slides[i].dataset.title || "");
+  }
+  // which section is on screen
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio > 0.35) mark(slides.indexOf(e.target)); });
+  }, { threshold: [0.35, 0.6] });
+  slides.forEach(function (s) { io.observe(s); });
+  mark(0);
+  // fade-in as things scroll into view
+  var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }); }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { rv.observe(el); });
+
+  // the recorded clips: load when near the screen, play only while visible
+  var clips = Array.prototype.slice.call(document.querySelectorAll("video.clip"));
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var vio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; } if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: "200px 0px", threshold: 0.25 });
+  clips.forEach(function (v) { vio.observe(v); });
+  // keyboard: arrows / page keys / space move a section; P toggles present mode
+  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({ behavior: "smooth", block: "start" }); }
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("input, textarea, video")) return;
+    if (["ArrowDown", "ArrowRight", "PageDown"].indexOf(e.key) >= 0 || (e.key === " " && !e.shiftKey)) { e.preventDefault(); go(current + 1); }
+    else if (["ArrowUp", "ArrowLeft", "PageUp"].indexOf(e.key) >= 0 || (e.key === " " && e.shiftKey)) { e.preventDefault(); go(current - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+    else if (e.key === "p" || e.key === "P") togglePresent();
+  });
+  function togglePresent() {
+    var on = !document.documentElement.classList.contains("present");
+    document.documentElement.classList.toggle("present", on);
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    go(current);
+  }
+  document.getElementById("present").addEventListener("click", togglePresent);
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement) document.documentElement.classList.remove("present"); });
+})();
+</script>
+</body>
+</html>
